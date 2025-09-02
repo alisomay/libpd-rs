@@ -20,22 +20,22 @@ test = true
 doctest = true
 bench = false
 doc = true
-edition = "2021"
 crate-type = ["lib"]
 
 [dependencies]
 libpd-sys = "0.3"
 thiserror = "2"
-libffi = "3.0.0"
+libffi = "4.1.0"
 tempfile = "3.3.0"
 embed-doc-image = "0.1.4"
+gag = "1.0.0"
 
 [dev-dependencies]
-cpal = "0.15.3"
+cpal = "0.16.0"
 sys-info = "0.9.1"
 nannou = "0.19"
 nannou_audio = "0.19"
-rand = "0.8.5"
+rand = "0.9.2"
 serial_test = "3"
 
 # For local development,
