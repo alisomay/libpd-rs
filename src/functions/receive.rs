@@ -21,18 +21,18 @@ use libpd_sys::{
     t_libpd_programchangehook, t_libpd_symbolhook,
 };
 use std::{
-    ffi::{CStr, CString},
+    ffi::{CStr, CString, c_char},
     mem, os, slice,
 };
 
-type PrintHookCodePtr = *const FnPtr1<'static, *const i8, ()>;
-type BangHookCodePtr = *const FnPtr1<'static, *const i8, ()>;
-type FloatHookCodePtr = *const FnPtr2<'static, *const i8, f32, ()>;
-type DoubleHookCodePtr = *const FnPtr2<'static, *const i8, f64, ()>;
-type SymbolHookCodePtr = *const FnPtr2<'static, *const i8, *const i8, ()>;
-type ListHookCodePtr = *const FnPtr3<'static, *const i8, i32, *mut libpd_sys::_atom, ()>;
+type PrintHookCodePtr = *const FnPtr1<'static, *const c_char, ()>;
+type BangHookCodePtr = *const FnPtr1<'static, *const c_char, ()>;
+type FloatHookCodePtr = *const FnPtr2<'static, *const c_char, f32, ()>;
+type DoubleHookCodePtr = *const FnPtr2<'static, *const c_char, f64, ()>;
+type SymbolHookCodePtr = *const FnPtr2<'static, *const c_char, *const c_char, ()>;
+type ListHookCodePtr = *const FnPtr3<'static, *const c_char, i32, *mut libpd_sys::_atom, ()>;
 type MessageHookCodePtr =
-    *const FnPtr4<'static, *const i8, *const i8, i32, *mut libpd_sys::_atom, ()>;
+    *const FnPtr4<'static, *const c_char, *const c_char, i32, *mut libpd_sys::_atom, ()>;
 
 type MidiNoteOnCodePtr = *const FnPtr3<'static, i32, i32, i32, ()>;
 type MidiControlChangeCodePtr = *const FnPtr3<'static, i32, i32, i32, ()>;
