@@ -31,7 +31,7 @@ tempfile = "3.3.0"
 embed-doc-image = "0.1.4"
 
 [dev-dependencies]
-cpal = "0.15.3"
+cpal = "0.17.0"
 sys-info = "0.9.1"
 nannou = "0.19"
 nannou_audio = "0.19"

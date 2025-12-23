@@ -14,7 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let config = device.default_output_config()?;
 
     // Let's get the default configuration from the audio driver.
-    let sample_rate = config.sample_rate().0 as i32;
+    let sample_rate = config.sample_rate() as i32;
     let output_channels = config.channels() as i32;
 
     // Initialize libpd with that configuration,
